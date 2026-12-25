@@ -32,30 +32,54 @@
 
 ## 飞书多维表格
 
-在私人工作区中执行。只需要本地台账时跳过本节。凭证由[飞书官方 CLI](https://github.com/larksuite/cli/blob/main/README.zh.md)管理，不放进工作区。先执行 `lark-cli auth status`。已绑定应用时跳过初始化，已有所需权限时跳过登录。以下命令按需逐条运行，已验证版本为 1.0.101。
+### 第一步　在本机绑定应用
+
+只使用本地台账时跳过本节。凭证由[飞书官方 CLI](https://github.com/larksuite/cli/blob/main/README.zh.md)管理。应用密钥和用户令牌都不需要写进技能包、`config.json` 或 `.env`。以下命令已在 CLI 1.0.101 验证。
+
+先运行 `lark-cli --version`。如果找不到命令，先准备 Node.js 和 npm，然后安装 CLI。
 
 ```sh
 npm install -g @larksuite/cli
+```
+
+运行 `lark-cli auth status` 检查当前用户和授权。已有应用时跳过创建步骤。若提示尚未配置且需要新建应用，运行下面的命令，保持终端开启，在浏览器打开命令返回的飞书链接，按提示确认创建应用。等终端显示配置成功再继续。
+
+```sh
 lark-cli config init --new --brand feishu
+```
+
+### 第二步　选择一种用户授权
+
+若当前用户的授权有效且已包含所需权限，直接进入第三步。否则按用途选择下面一条命令，打开飞书返回的授权链接，核对账号和权限，不勾选额外权限。
+
+**只读模式**适合查询招聘信息或查看投递进度。
+
+```sh
 lark-cli auth login --scope "base:block:read,base:table:read,base:field:read,base:record:read,wiki:node:retrieve"
 ```
 
-按飞书页面提示完成授权，不勾选额外权限。只在用户允许编辑个人投递表时，改用下面的登录范围。授权按用户和操作类型生效，不会自动限定为某一张表。仅对用户明确指定的个人投递表执行写入。
+**读写模式**在读取权限上增加新增和更新记录。授权按用户和操作类型生效，不会自动限定为某一张表。仅对用户明确指定的个人投递表执行写入。
 
 ```sh
 lark-cli auth login --scope "base:block:read,base:table:read,base:field:read,base:record:read,wiki:node:retrieve,base:record:create,base:record:update"
 ```
 
-### 读取
+完成后再次执行 `lark-cli auth status`，核对用户状态和权限范围。CLI 登录成功后还要验证具体表格的访问权限。
+
+### 第三步　在私人工作区配置表格并验证
+
+打开安装时选择的目录，在这里编辑 `config.json` 并运行以下命令。只配置要使用的表，其他链接留空。配置示例见[配置与定时任务](#配置与定时任务)。
 
 将外部表完整链接填入 sources.feishu_readonly，保留 table 和 view。个人表链接填入 tracker.feishu_table。支持 /base/ 和 /wiki/ 多维表格，未指定 table 且有多张数据表时需补上具体链接。先检查字段名称，再选必要的列。命令输出包含私人信息，只在当前任务内使用，不写入公开仓库。
 
 ```sh
 python -X utf8 .career/feishu.py fields source
-python -X utf8 .career/feishu.py read source --limit 20 --offset 0 --field 公司 --field 招聘岗位
+python -X utf8 .career/feishu.py read source --limit 1
 python -X utf8 .career/feishu.py fields tracker
-python -X utf8 .career/feishu.py read tracker --limit 5
+python -X utf8 .career/feishu.py read tracker --limit 1
 ```
+
+只运行对应表的命令。能列出字段且读取返回 `rows` 即完成只读验证。空表的 `rows` 可以是空数组。验证不会新增或修改记录。需要同步时，先根据个人表实际列名和状态选项填写 `tracker.columns` 和 `tracker.stages`。
 
 每次读取 1–200 行，按返回的 next_offset 继续，直到它为 null 或到达本次授权范围。指定视图的筛选和排序只代表该视图。读取中断不推进扫描位置。招聘汇总行可能包含多个岗位，先找到真实职位详情，按下节格式整理后再 ingest。
 
