@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "feishu_readonly": "",
+    "companies": []
+  },
+  "tracker": {
+    "feishu_table": "",
+    "columns": {},
+    "stages": {}
+  },
+  "mail": {
+    "enabled": false,
+    "mode": "connector"
+  },
+  "notifications": {
+    "feishu_bot": false,
+    "recipient": "",
+    "email": false,
+    "email_to": ""
+  },
+  "automation": {
+    "timezone": "",
+    "tasks": []
+  }
+}

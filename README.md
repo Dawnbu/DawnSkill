@@ -4,34 +4,18 @@
 
 ## 技能目录
 
-目前还没有发布可安装的技能。后续可以在这里按用途挑选技能，点击名称查看完整用法，或直接复制对应的安装提示词。
-
-<!--
-收录首个技能时，用下表替换上面的占位段落。每项都填入可直接复制的安装提示词。
-
-| 技能 / 技能包 | 能帮你做什么 | 安装提示词 |
+| 技能 / 技能包 | 能帮你做什么 | 安装 |
 | --- | --- | --- |
-| [显示名称](./skill-name/README.md) | 说明输入和结果 | 请从 https://github.com/Dawnbu/DawnSkill 的 main 分支安装 skill-name 目录下的技能，完成后检查是否可用。 |
--->
+| [Career Skills · Codex 个人求职助手](./career-skills/README.md) | 从找岗位、挑简历、填网申到跟进笔面试，在同一份私人档案上持续工作 | [复制安装提示词](#career-skills) |
 
-## 如何安装
+### Career Skills
 
-以下是通用提示词模板。将尖括号及其中的内容替换为仓库中的实际目录名，再发给支持安装 Skills 的 AI 助手。
-
-### 安装一个技能
+把下面的提示词发给 Codex。整包包含九个技能，也可以按[技能清单](./career-skills/README.md#技能清单)挑选安装。登录和提交申请都由你本人完成。
 
 ```text
-请从 https://github.com/Dawnbu/DawnSkill 的 main 分支安装 <技能目录> 中的技能。
-只安装这个技能，遇到同名技能就跳过。
-完成后告诉我安装位置，并给我一个可以验证安装的使用示例。
-```
-
-### 安装整个技能包
-
-```text
-请从 https://github.com/Dawnbu/DawnSkill 的 main 分支安装 <技能包目录> 中的全部技能。
-按该目录 README 列出的清单逐个安装，遇到同名技能就跳过。
-完成后列出安装成功、跳过和失败的技能，并说明如何验证。
+从 https://github.com/Dawnbu/DawnSkill 的 main 分支获取 career-skills 技能包。
+按包内 README.md 使用 install.py，在我主目录下的 MyCareer 安装整包。
+保留已有资料，不启用外部服务。检查九个技能和本地台账，告诉我如何打开工作区并初始化。
 ```
 
 ## 如何使用
@@ -54,7 +38,7 @@ DawnSkill/
 │   └── SKILL.md            给 AI 助手读取的技能指令
 └── <技能包目录>/
     ├── README.md           技能清单、组合用法和整包安装说明
-    └── <包内技能目录>/
+    └── skills/<包内技能目录>/
         ├── README.md
         └── SKILL.md
 ```
