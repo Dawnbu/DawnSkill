@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立游戏开发"
+  short_description: "从游戏立项到发行维护，按可玩版本推进设计、开发与试玩验收"
+  default_prompt: "使用 $game-development 判断我的游戏处于哪个阶段，推进下一项可验证的工作。"

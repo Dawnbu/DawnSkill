@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [Career Skills · Codex 个人求职助手](./career-skills/README.md) | 从找岗位、挑简历、填网申到跟进笔面试，在同一份私人档案上持续工作 | [复制安装提示词](#career-skills) |
 | [Interview Review Skills · AI 个人面试复盘助手](./interview-review-skills/README.md) | 用录音或文本还原真实问答，结合简历逐题复盘、优化口播、复练错题 | [复制安装提示词](#interview-review-skills) |
+| [Game Development · 独立游戏开发](./game-development/README.md) | 把游戏点子做成可玩原型，或接手已有工程，根据试玩反馈逐步打磨到发行 | [复制安装提示词](#game-development) |
 
 ### Career Skills
 
@@ -29,6 +30,16 @@
 保留已有资料，不下载模型，不上传面试材料。核对七个技能和本地题库，告诉我如何开始第一场复盘。
 ```
 
+### Game Development
+
+这是一个独立技能，安装一次即可在多个游戏项目中使用，不绑定引擎或平台。只有点子时可从[立项示例](./game-development/README.md#快速上手)开始，已经有可玩版本时可以直接[接手已有工程](./game-development/README.md#接手已有工程)。
+
+```text
+请从 https://github.com/Dawnbu/DawnSkill 的 main 分支获取 game-development 完整目录。
+只将这个技能安装到 Codex 用户技能目录，遇到同名技能就跳过。
+检查 Codex 能否识别 $game-development，告诉我安装路径和检查结果。
+```
+
 ## 如何使用
 
 1. 打开对应技能的 README，查看需要准备的材料、工具或权限。
@@ -44,9 +55,12 @@ DawnSkill/
 ├── README.md
 ├── docs/
 │   └── skill-readme-template.md
-├── <技能目录>/
+├── game-development/      独立技能
 │   ├── README.md           给用户看的使用说明
-│   └── SKILL.md            给 AI 助手读取的技能指令
+│   ├── SKILL.md            给 AI 助手读取的技能指令
+│   ├── agents/             Codex 界面信息
+│   ├── references/         按任务读取的开发指南
+│   └── templates/          游戏项目文档模板
 └── <技能包目录>/
     ├── README.md           技能清单、组合用法和整包安装说明
     └── skills/<包内技能目录>/
